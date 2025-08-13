@@ -1,0 +1,13 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+snapshots/
+
+# node (if you add a web ui later)
+node_modules/
+
+# docker
+*.log
