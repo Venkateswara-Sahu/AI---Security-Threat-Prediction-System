@@ -14,5 +14,6 @@ class Settings:
     SLACK_WEBHOOK_URL: str = os.getenv("SLACK_WEBHOOK_URL", "")
     VIDEO_SOURCE: str = os.getenv("VIDEO_SOURCE", "0")
     YOLO_MODEL: str = os.getenv("YOLO_MODEL", "yolov8n.pt")  # replace with PPE weights for best results
+    GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
 
 settings = Settings()

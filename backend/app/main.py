@@ -9,7 +9,8 @@ from . import models
 from .utils.video_stream import get_capture
 from .utils.images import save_image
 from .detection import detect_frame
-from .nlp_summary import summarize_incident
+# from .nlp_summary import summarize_incident
+from .agent_service import generate_compliance_report
 from .alerts import send_email, send_slack
 from .config import settings
 
@@ -48,8 +49,8 @@ def detection_loop():
             violations = detect_frame(frame)
             for v in violations:
                 path = save_image(frame)
-                summary, action = summarize_incident(v["label"], v["confidence"], source="camera-1")
-
+                # summary, action = summarize_incident(v["label"], v["confidence"], source="camera-1")
+                summary, action = generate_compliance_report(v["label"], v["confidence"], source="camera-1")
                 # Persist incident
                 db_gen = get_db()
                 db: Session = next(db_gen)
